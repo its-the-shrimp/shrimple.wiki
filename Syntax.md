@@ -1,5 +1,3 @@
-# The shrimple syntax
-
 `shrimple` utilises a subset of HTML, with the following fundamental restriction: <br />
 All elements must be either self-closing, or have a closing tag
 - Self-closing element:
