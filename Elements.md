@@ -1,4 +1,15 @@
-Built-in elements provided by `shrimple`:
+The symbols after the parameter names denote how many times must a parameter be provided:
+- `(1)` - Exactly once;
+- `(*)` - 0 or more;
+- `(+)` - 1 or more;
+- `(?)` - 0 or 1
+
+### `<$children>`
+
+Expands to the children provided to the currently expanded template, thus forbidden outside of a template's children.
+
+**Parameters:** none<br />
+**Children:** none
 
 ### `<$foreach>`
 
@@ -14,9 +25,9 @@ Iterates a directory and expands to its children for every encountered file.<br 
 On every iteration sets the variable `index` to the number of the current iteration, starting from 0
 
 **Parameters (exactly in the specified order):**
-- `$VAR_NAME`: The variable which will have the path to the file on the current step of the iteration.
-- `in`: Just a separator for more readability.
-- `dir=<path>`: `path` is the directory to be iterated over.
+- `$VAR_NAME (1)`: The variable which will have the path to the file on the current step of the iteration.
+- `in (1)`: Just a separator for more readability.
+- `dir=path (1)`: `path` is the directory to be iterated over.
 
 **Children:** required
 
@@ -30,17 +41,42 @@ On every iteration sets the variable `index` to the number of the current iterat
 An alternative syntax for `$()`, evaluates the Lua code in its children.
 
 **Parameters:** none <br />
-**Children:** required <br />
+**Children:** required
 
 ### `<$ref>`
+
+```html
+<$ref processed $JS="index.js" />
+```
+
 Manually register an asset & assign the path to it (unchanged) to a Lua variable.<br />
 Keep in mind that if the asset is mentioned in an HTML element's attribute, this is unnecessary.
 
 **Parameters:**
-- `$VAR_NAME=path`: Register `path` as an asset and assign `path` to the variable `VAR_NAME`. `path` must resolve to the path to a local file.
-- `raw`: Enforce that the asset is _not_ processed as a template file. Mutually exclusive with `processed`.
-- `processed`: Enforce that the asset is processed as a template file. Mutually exclusive with `raw`.
+- `$VAR_NAME=path (1)`: Register `path` as an asset and assign `path` to the variable `VAR_NAME`. `path` must resolve to the path to a local file.
+- `raw (?)`: Enforce that the asset is _not_ processed as a template file. Mutually exclusive with `processed`.
+- `processed (?)`: Enforce that the asset is processed as a template file. Mutually exclusive with `raw`.
 
 If neither `raw` nor `processed` are specified, processing mode of the asset is the determined by its file extension. See the "Assets" section for more information on this. <br />
 
-**Children: none**
+**Children:** none
+
+### `<$template>`
+
+```html
+<$template name=BODY acceptsChildren $title="Insert text">
+    <div class=fg>
+        <$children />
+    </div>
+</$template>
+```
+
+Define a new template.
+
+**Parameters:**
+- `name=name (1)`: `name` is the name of the template.
+- `acceptsChildren (?)`: If provided, the template will optionally accept children, otherwise it'll reject them.
+- `$ARG_NAME (*)`: `ARG_NAME` is a required parameter to the template, and will be a variable while the template is expanded.
+- `$ARG_NAME=default (*)`: `ARG_NAME` is an optional parameter to the template, and will be a varianle while the template is expanded. If not provided, it'll be assigned the value `default`.
+
+**Children:** optional
