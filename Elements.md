@@ -61,6 +61,19 @@ If neither `raw` nor `processed` are specified, processing mode of the asset is 
 
 **Children:** none
 
+### `<$registerProcessedExt>`
+
+```html
+<$registerProcessedExt js />
+```
+
+Registers a file extension, the files with which will be processed as template files.
+
+**Parameters:**
+- `ext (1)`: `ext` will be the new processed file extension, it must not contain the initial dot.
+
+**Children:** none
+
 ### `<$template>`
 
 ```html
@@ -77,6 +90,6 @@ Define a new template.
 - `name=name (1)`: `name` is the name of the template.
 - `acceptsChildren (?)`: If provided, the template will optionally accept children, otherwise it'll reject them.
 - `$ARG_NAME (*)`: `ARG_NAME` is a required parameter to the template, and will be a variable while the template is expanded.
-- `$ARG_NAME=default (*)`: `ARG_NAME` is an optional parameter to the template, and will be a varianle while the template is expanded. If not provided, it'll be assigned the value `default`.
+- `$ARG_NAME=default (*)`: `ARG_NAME` is an optional parameter to the template, and will be a variable while the template is expanded. If not provided, it'll be assigned the value `default`.
 
 **Children:** optional
