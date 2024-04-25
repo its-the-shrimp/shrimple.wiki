@@ -20,3 +20,22 @@ This will register `shrimp.png` (relative to the specified root) as an asset and
 ### Reference attributes
 - `<a>`, `<image>`, `<link>` - `href`
 - `<img>` - `src`
+
+### Caching remote assets
+Remote assets are assets that live outside of the current machine, i.e. on a website. `shrimple` supports caching such assets, so that after compilation they'll essentially become local assets, i.e. files that live alongside the root.
+
+To cache a remote asset provided to a reference attribute, put a `$cached` attribute before it, like so:
+```html
+<img $cached src="https://raw.githubusercontent.com/schvv31n/shrimple/master/static/shrimple.jpg" />
+```
+This will compile to roughly something like the following:
+```html
+<img src="/cached/#.jpg" />
+```
+where `#` is a meaningless implementation-defined number.
+
+To cache a remote asset explicitly registered with `$ref`, put a `cached` attribute alongside it, like so:
+```html
+<$ref cached $SHRIMP="https://raw.githubusercontent.com/schvv31n/shrimple/master/static/shrimple.jpg" />
+```
+This will cache the content at the URL and assign to the variable `SHRIMP` a filename in the form of `/cached/#.jpg`, where the `#` is, yet again, a meaningless implementation-defined number.
