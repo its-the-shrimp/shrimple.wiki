@@ -6,9 +6,21 @@ The symbols after the parameter names denote how many times must a parameter be 
 
 ### `<$children>`
 
-Expands to the children provided to the currently expanded template, thus forbidden outside of a template's children.
+```html
+<$template name=CODE acceptsChildren>
+    <div class=code>
+        <code>
+            <$children raw />
+        </code>
+    </div>
+</$template>
+```
 
-**Parameters:** none<br />
+Expands to the children provided to the currently expanded template, thus forbidden outside of `<$template>`
+
+**Parameters:**
+- `raw (?)`: Do not process the children, paste them verbatim.
+
 **Children:** none
 
 ### `<$foreach>`
@@ -42,6 +54,8 @@ An alternative syntax for `$()`, evaluates the Lua code in its children.
 
 **Parameters:** none <br />
 **Children:** required
+
+### `<$raw>`
 
 ### `<$ref>`
 
