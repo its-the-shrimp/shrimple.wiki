@@ -57,6 +57,23 @@ An alternative syntax for `$()`, evaluates the Lua code in its children.
 
 ### `<$raw>`
 
+Disables any pre-processing of its children, which will be escaped as HTML.
+
+Allows passing attributes to replace `<$raw>` with another element. <br />
+The following snippet:
+```html
+<$raw code class=code><$lua>"Hello, World"</$lua></$raw>
+```
+Will expand to the following:
+```html
+<code class="code">&lt;$lua&gt;"Hello, World"&lt;/$lua&gt;</code>
+```
+
+**Parameters:**
+- `name attrs... (?)`: replace `$raw` with `name` as the element name and keep `attrs...` in it.
+
+**Children:** optional
+
 ### `<$ref>`
 
 ```html
