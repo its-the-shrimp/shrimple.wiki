@@ -33,8 +33,8 @@ Likewise, to forbid template expansion in the asset, provide a `raw` attribute:
 All 3 examples will register `shrimp.png` (relative to the specified root) as an asset and create a variable `SHRIMP` with the value `shrimp.png`
 
 ### Reference attributes
-- `<a>`, `<image>`, `<link>` - `href`
-- `<img>` - `src`
+- `<a>`, `<image>`, `<link>`, `<use>` - `href`
+- `<img>`, `<script>` - `src`
 
 ### Caching remote assets
 Remote assets are assets that live outside of the current machine, i.e. on a website. `shrimple` supports caching such assets, so that after compilation they'll essentially become local assets, i.e. files that live alongside the root. <br />
