@@ -10,6 +10,7 @@ Assets are files stored alongside the website root that'll be copied into the ou
 Whether assets are processed as template files is determined by their file extension; by default, the file extensions processed by `shrimple` by default are:
 - `.html`
 - `.css`
+- `.svg`
 
 Files with any other file extension will have a hard link to them put into the output directory and thus won't be processed. <br />
 To add a file extension to the list of file extensions that'll prompt template expansion, a `$registerProcessedExt` element can be used:
