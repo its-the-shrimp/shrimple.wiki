@@ -1,1 +1,1 @@
-Welcome to the shrimple documentation! :3
+The docs are moved to [here](/its-the-shrimp/shrimple/tree/master/docs)
